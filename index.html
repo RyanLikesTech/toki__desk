@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toki Desk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg1">
+  <div class="page active" id="welcome">
+    <div class="card">
+      <h1>時 Toki Desk</h1>
+      <p>Focus. Study. Get things done.</p>
+      <p>Made by- Ryan and Alok</p>
+      <div class="row">
+        <button onclick="go('study')">Enter Study</button>
+        <button onclick="go('notes')">Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="study">
+    <div class="card">
+      <h2 id="mode">Focus</h2>
+      <div id="timer">25:00</div>
+      <div class="row">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="resetTimer()">Reset</button>
+        <button onclick="setPreset(25,5)">25/5</button>
+        <button onclick="setPreset(50,10)">50/10</button>
+        <button onclick="switchMode()">Mode</button>
+      </div>
+      <div class="row">
+        <input type="number" id="fMin" min="1" max="180" value="25" title="Focus minutes">
+        <input type="number" id="bMin" min="1" max="60" value="5" title="Break minutes">
+        <button onclick="applyCustom()">Set</button>
+        <button onclick="go('notes')">Notes</button>
+        <button onclick="go('welcome')">Back</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>To-Do</h2>
+      <form class="row" onsubmit="addTask(event)">
+        <input type="text" id="taskInput" placeholder="New task..." required>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="taskList"></ul>
+    </div>
+  </div>
+
+  <div class="page" id="notes">
+    <div class="card">
+      <h2>Notes</h2>
+      <textarea id="note" placeholder="write here..."></textarea>
+      <p id="stats">Sessions: 0 (0m)</p>
+      <div class="row">
+        <button onclick="saveNote()">Save</button>
+        <button onclick="exportLog()">Export Log</button>
+        <button onclick="go('study')">Study</button>
+        <button onclick="go('welcome')">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
